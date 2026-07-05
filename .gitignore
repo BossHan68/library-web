@@ -1,0 +1,15 @@
+# โฟลเดอร์ที่เก็บ library ที่ติดตั้งด้วย npm (ไฟล์เยอะมาก ไม่ต้อง commit)
+node_modules/
+
+# โฟลเดอร์ที่ Next.js สร้างตอน build (สร้างใหม่ได้ทุกครั้ง ไม่ต้องเก็บ)
+.next/
+out/
+
+# ไฟล์ env จริงที่มีรหัสผ่านฐานข้อมูล ห้าม commit เด็ดขาด
+.env.local
+.env*.local
+
+# ไฟล์ log ต่างๆ
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

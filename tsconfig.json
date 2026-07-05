@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    // "target" บอกว่าจะแปลงโค้ด TypeScript ให้เป็น JavaScript รุ่นไหน (es2017 = รองรับเบราว์เซอร์ใหม่ๆ ทั่วไป)
+    "target": "es2017",
+    // "lib" คือชุดคำสั่งมาตรฐานที่ TypeScript รู้จัก (dom = รู้จัก document, window ฯลฯ)
+    "lib": ["dom", "dom.iterable", "esnext"],
+    // "allowJs" อนุญาตให้มีไฟล์ .js ปนอยู่ในโปรเจกต์ได้
+    "allowJs": true,
+    // "skipLibCheck" ข้ามการตรวจสอบชนิดข้อมูลในไฟล์ .d.ts ของ library อื่น เพื่อให้ build เร็วขึ้น
+    "skipLibCheck": true,
+    // "strict" เปิดโหมดตรวจสอบชนิดข้อมูลแบบเข้มงวด ช่วยจับบั๊กตั้งแต่ตอนเขียนโค้ด
+    "strict": true,
+    // "noEmit" บอกว่าไม่ต้องให้ TypeScript สร้างไฟล์ .js ออกมาเอง (ให้ Next.js เป็นคนจัดการ)
+    "noEmit": true,
+    // "esModuleInterop" ช่วยให้ import ไลบรารีแบบเก่า (CommonJS) ได้ง่ายขึ้น
+    "esModuleInterop": true,
+    // "module" กำหนดรูปแบบระบบโมดูลที่ใช้ (esnext = import/export แบบมาตรฐานใหม่)
+    "module": "esnext",
+    // "moduleResolution" บอกวิธีที่ TypeScript ค้นหาไฟล์ที่ import (bundler = แบบที่ Next.js ใช้)
+    "moduleResolution": "bundler",
+    // "resolveJsonModule" อนุญาตให้ import ไฟล์ .json ได้โดยตรง
+    "resolveJsonModule": true,
+    // "isolatedModules" บังคับให้แต่ละไฟล์ compile แยกกันได้ (จำเป็นสำหรับ Next.js)
+    "isolatedModules": true,
+    // "jsx" บอกวิธีแปลงโค้ด JSX (preserve = ปล่อยให้ Next.js จัดการต่อ)
+    "jsx": "preserve",
+    // "incremental" ทำให้ build ครั้งถัดไปเร็วขึ้นโดยจำผลลัพธ์เดิมไว้
+    "incremental": true,
+    // "plugins" สำหรับปลั๊กอินของ Next.js ที่ช่วยเรื่อง type checking ใน app router
+    "plugins": [{ "name": "next" }],
+    // "paths" ตั้ง shortcut ให้ import ไฟล์ด้วย "@/..." แทนการไล่ ../../.. ยาวๆ
+    "paths": { "@/*": ["./src/*"] }
+  },
+  // "include" คือรายการไฟล์/โฟลเดอร์ที่ให้ TypeScript ตรวจสอบ
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  // "exclude" คือรายการที่ไม่ต้องตรวจสอบ (node_modules ไม่ใช่โค้ดที่เราเขียนเอง)
+  "exclude": ["node_modules"]
+}
